@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fgt-config-diff"
+version = "0.1.0"
+description = "Diff tool for FortiGate firewall configuration files (CLI + web UI)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Micheal Garner" }]
+keywords = ["fortigate", "fortinet", "firewall", "diff", "config", "network"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking :: Firewalls",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+web = ["flask>=2.3"]
+dev = ["pytest>=7", "pytest-cov", "flask>=2.3"]
+
+[project.scripts]
+fgt-config-diff = "fgt_config_diff.cli:main"
+fgt-config-diff-web = "fgt_config_diff.web:main"
+
+[project.urls]
+Homepage = "https://github.com/MichealGarner/fgt-config-diff"
+Issues = "https://github.com/MichealGarner/fgt-config-diff/issues"
+
+[tool.setuptools.packages.find]
+include = ["fgt_config_diff*"]
+
+[tool.setuptools.package-data]
+fgt_config_diff = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
